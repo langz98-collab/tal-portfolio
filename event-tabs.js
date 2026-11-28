@@ -385,17 +385,35 @@ if (sectionNow) {
     }));
   }
 
+  /*
+    איפה (בגלילה) הדחיפה של כל חלק מסתיימת: כשהקו שלו עבר את הבר בגובה הדחיפה.
+    אם העמוד נגמר לפני כן (החלק האחרון קצר), הדחיפה מסתיימת בדיוק בסוף העמוד.
+  */
+  function pushEnds() {
+    const barBottom = sectionBar.getBoundingClientRect().bottom;
+    const zone = slots[0].current.parentElement.clientHeight * pushDistance;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ends = casePanels.map((panel) =>
+      Math.min(panel.getBoundingClientRect().top + window.scrollY - barBottom + zone, maxScroll));
+    return { ends, zone };
+  }
+
+  // החלק הנוכחי: האחרון שהדחיפה שלו כבר הסתיימה
+  function currentSection(ends) {
+    let index = 0;
+    ends.forEach((end, i) => {
+      if (i > 0 && window.scrollY >= end - 0.5) index = i;
+    });
+    return index;
+  }
+
   // (function, ולא const, כדי שגם measureTitleRoom שלמעלה תוכל לקרוא לה)
   function updateSectionNow() {
-    const barBottom = sectionBar.getBoundingClientRect().bottom; // הקו של הבר
-    const zone = slots[0].current.parentElement.clientHeight * pushDistance;
-    // החלק הנוכחי: האחרון שהדחיפה שלו כבר הסתיימה
-    let index = 0;
-    casePanels.forEach((panel, i) => {
-      if (panel.getBoundingClientRect().top <= barBottom - zone) index = i;
-    });
+    const { ends, zone } = pushEnds();
+    const index = currentSection(ends);
     const hasNext = index + 1 < casePanels.length;
-    const push = hasNext ? Math.min(Math.max(barBottom - casePanels[index + 1].getBoundingClientRect().top, 0), zone) : 0;
+    // כמה מהדחיפה של החלק הבא כבר קרתה (0 עד גובה הדחיפה), יחד עם הגלילה
+    const push = hasNext ? Math.min(Math.max(window.scrollY - (ends[index + 1] - zone), 0), zone) : 0;
 
     setLetters(slots[0].current, sectionName(index));
     setLetters(slots[0].next, hasNext ? sectionName(index + 1) : "");
@@ -434,6 +452,17 @@ if (sectionNow) {
   window.addEventListener("scroll", updateSectionNow, { passive: true });
   window.addEventListener("resize", updateSectionNow);
   updateSectionNow();
+
+  /*
+    לחיצה על המסגרת עם המספר: גלילה רכה לחלק הבא, כך שהדחיפה שלו כבר הסתיימה והשם שלו למעלה.
+    מהחלק האחרון: חזרה לתחילת העמוד.
+  */
+  sectionNow.querySelector(".section-now__count").addEventListener("click", () => {
+    const { ends } = pushEnds();
+    const index = currentSection(ends);
+    const top = index + 1 < casePanels.length ? ends[index + 1] + 1 : 0;
+    window.scrollTo({ top, behavior: reducedMotion.matches ? "auto" : "smooth" });
+  });
 
   /*
     יישור הטקסטים בבר: השם של החלק, המספר במסגרת ושם הפרויקט יושבים על אותו קו (baseline),
@@ -535,20 +564,4 @@ document.querySelectorAll(".panel-title").forEach((title) => {
   });
 });
 
-// בגלילה: כל חומר עולה ומופיע בהדרגה (כמו בעמוד פרויקט)
-if (mobileLayout.matches) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
-      entry.target.style.setProperty("--reveal-delay", index * 0.12 + "s"); // כמה יחד: אחד אחרי השני
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target); // מופיע פעם אחת
-    });
-  });
-
-  document.querySelectorAll(
-    ".event-page :is(.project-headline, .event-about__text p, .work-caption, .event-media, .work-crop, .work-collage, .hed-voice)"
-  ).forEach((item) => {
-    item.classList.add("reveal");
-    revealObserver.observe(item);
-  });
-}
+// הופעת התוכן (במחשב ובטלפון): reveal.js

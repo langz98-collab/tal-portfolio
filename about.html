@@ -3,10 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- בטלפון: הטלפון והמייל לא הופכים לקישורים לבד -->
-  <meta name="format-detection" content="telephone=no, email=no">
-  <title>ABOUT &amp; CONTACT – טל המלך</title>
-  <link rel="stylesheet" href="styles.css?v=164">
+  <title>TAL</title>
+  <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
+  <link rel="icon" href="images/tab-icon-about.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/tab-icon-about.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/tab-icon-about-touch.png">
+  <link rel="stylesheet" href="styles.css?v=185">
+  <!-- מגיעים מעמוד הבית? הקו מתחיל איפה שהקו של עמוד הבית נגמר (about.js ממשיך את המעבר) -->
+  <script>
+    {
+      const enterLine = JSON.parse(sessionStorage.getItem("enter-line") || "null");
+      const desktopLayout = window.matchMedia("(min-width: 901px) and (orientation: landscape)").matches;
+      if (enterLine && desktopLayout) {
+        const root = document.documentElement;
+        root.classList.add("is-entering");
+        root.style.setProperty("--enter-line-left", enterLine.left + "px");
+        root.style.setProperty("--enter-line-width", enterLine.width + "px");
+      }
+    }
+  </script>
 </head>
 <body class="theme-about">
 
@@ -35,8 +50,7 @@
       <div class="project-info__scroll about-info">
         <div class="project-text">
           <p>
-            Hi, I'm Tal, a fourth-year Visual Communication student at Bezalel Academy of Arts and Design, with a focus on<br>
-            <span class="project-text__highlight">UX/UI, branding, and illustration</span>.
+            Hi, I'm Tal, a fourth-year Visual Communication student at Bezalel Academy of Arts and Design, with a focus on <span class="project-text__highlight">UX/UI and branding</span>.
           </p>
           <p>
             I'm a calm and straightforward person, and I hope that comes through in my work. I believe in thoughtful, <span class="no-break">content-driven</span> design rather than trendy or loud.<br>
@@ -47,10 +61,13 @@
           </p>
         </div>
 
-        <!-- פרטי הקשר: בתחתית העמודה (לקריאה בלבד, לא לחיצים) -->
+        <!--
+          פרטי הקשר: בתחתית העמודה. קישורים "שקטים" (בלי צבע וקו), כדי שהטלפון והמחשב יזהו אותם:
+          לחיצה פותחת חיוג או מייל, ולחיצה ארוכה מציעה להעתיק את המספר או את הכתובת.
+        -->
         <p class="about-contact">
-          0535291463<br>
-          langz98@gmail.com
+          <a href="tel:+972535291463">0535291463</a><br>
+          <a href="mailto:langz98@gmail.com">langz98@gmail.com</a>
         </p>
       </div>
     </section>
@@ -59,25 +76,55 @@
     <img class="project-divider" src="images/home-line.svg" alt="">
 
     <!-- הכפתור OVERVIEW: למעלה מימין. פותח וסוגר את העבודות -->
-    <button class="overview-button about-overview" type="button" aria-expanded="false" aria-controls="about-works">OVERVIEW <img src="images/eye.svg" alt=""></button>
+    <button class="overview-button about-overview" type="button" aria-expanded="false" aria-controls="about-works">OVERVIEW <span class="about-overview__eye"></span></button>
 
     <!--
-      OVERVIEW: עבודות נבחרות, בשתי עמודות, בדיוק כמו בפיגמה (Frame 160 ו-Frame 161).
+      OVERVIEW: עבודות נבחרות, בשתי עמודות, בדיוק כמו בפיגמה (Frame 162 ו-Frame 163).
       כדי להחליף עבודה: מחליפים את התמונה (או הסרטון), את הקישור, את השם ואת הצבע.
       --work-ratio: הפרופורציות של המסגרת (רוחב / גובה), כמו בפיגמה.
       המספרים (1 >) נכתבים לבד (about.js), לפי הסדר: משמאל לימין, ואז שורה למטה.
     -->
     <div class="about-works" id="about-works">
 
-      <!-- העמודה השמאלית -->
+      <!-- העמודה השמאלית (Frame 162 בפיגמה) -->
       <div class="about-works__column">
+        <a class="about-work" href="hed-artzi.html" style="--work-color: var(--color-hed-artzi); --work-ratio: 1219 / 1290;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">HED ARTZI</span></span>
+          <img class="about-work__media" src="images/hed-artzi-bag.png" alt="שקית נייר עם תקליט, מדבקה וקבלה">
+        </a>
+        <a class="about-work" href="view.html" style="--work-color: var(--color-view); --work-ratio: 328 / 246;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">VIEW</span></span>
+          <img class="about-work__media" src="images/view-states-phones.jpg" alt="שלושה טלפונים עם האפליקציה של VIEW">
+        </a>
+        <a class="about-work" href="other.html" style="--work-color: var(--color-accent); --work-ratio: 328 / 457;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">ILLUSTRATIONS</span></span>
+          <img class="about-work__media" src="images/other-cards-joker.jpg" alt="קלף הג'וקר">
+        </a>
         <a class="about-work" href="wikipedia-football.html" style="--work-color: var(--color-football); --work-ratio: 462 / 659;">
           <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">WIKIPEDIA&gt;F00TBALL</span></span>
           <img class="about-work__media" src="images/wikipedia-event-poster.png" alt="הפוסטר של האירוע סימולטור כדורגל">
         </a>
-        <a class="about-work" href="hed-artzi.html" style="--work-color: var(--color-hed-artzi); --work-ratio: 1219 / 1290;">
+      </div>
+
+      <!-- העמודה הימנית (Frame 163 בפיגמה) -->
+      <div class="about-works__column">
+        <a class="about-work" href="darom.html" style="--work-color: var(--color-darom); --work-ratio: 846 / 570;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">DAROM FILM FESTIVAL</span></span>
+          <video class="about-work__media" src="images/darom-cover.mp4" muted loop playsinline preload="metadata"></video>
+        </a>
+        <a class="about-work" href="wikipedia-football.html" style="--work-color: var(--color-football); --work-ratio: 330 / 496;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">WIKIPEDIA&gt;F00TBALL</span></span>
+          <img class="about-work__media" src="images/wikipedia-website-context.png" alt="האתר על מסך של מחשב נייד, ליד המגזין המודפס">
+        </a>
+        <!-- התמונה חתוכה מלמעלה, כמו בפיגמה (רואים את התחתית שלה) -->
+        <a class="about-work" href="hed-artzi.html" style="--work-color: var(--color-hed-artzi); --work-ratio: 671 / 929; --work-position: bottom;">
           <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">HED ARTZI</span></span>
-          <img class="about-work__media" src="images/hed-artzi-bag.png" alt="שקית נייר עם תקליט, מדבקה וקבלה">
+          <img class="about-work__media" src="images/hed-artzi-concert.jpg" alt="הכרזה בתנועה על מסך אנכי בהופעה">
+        </a>
+        <!-- התמונה חתוכה משמאל, כמו בפיגמה (רואים את הצד הימני שלה) -->
+        <a class="about-work" href="other.html" style="--work-color: var(--color-accent); --work-ratio: 330 / 227; --work-position: right;">
+          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">ILLUSTRATIONS</span></span>
+          <img class="about-work__media" src="images/other-guide-covers.jpg" alt="שלושת המדריכים על שולחן">
         </a>
         <a class="about-work" href="darom.html" style="--work-color: var(--color-darom); --work-ratio: 2867 / 4096;">
           <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">DAROM FILM FESTIVAL</span></span>
@@ -85,32 +132,20 @@
         </a>
       </div>
 
-      <!-- העמודה הימנית -->
-      <div class="about-works__column">
-        <a class="about-work" href="darom.html" style="--work-color: var(--color-darom); --work-ratio: 846 / 570;">
-          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">DAROM FILM FESTIVAL</span></span>
-          <video class="about-work__media" src="images/darom-cover.mp4" muted loop playsinline preload="metadata"></video>
-        </a>
-        <!-- התמונה חתוכה מלמעלה, כמו בפיגמה (רואים את התחתית שלה) -->
-        <a class="about-work" href="hed-artzi.html" style="--work-color: var(--color-hed-artzi); --work-ratio: 671 / 929; --work-position: bottom;">
-          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">HED ARTZI</span></span>
-          <img class="about-work__media" src="images/hed-artzi-concert.jpg" alt="הכרזה בתנועה על מסך אנכי בהופעה">
-        </a>
-        <a class="about-work" href="wikipedia-football.html" style="--work-color: var(--color-football); --work-ratio: 2074 / 1536;">
-          <span class="about-work__caption"><span class="about-work__number"></span> <span class="about-work__name">WIKIPEDIA&gt;F00TBALL</span></span>
-          <video class="about-work__media" src="images/wikipedia-magazine.mp4" muted loop playsinline preload="metadata"></video>
-        </a>
-      </div>
+    </div>
 
     </div>
 
   </main>
 
+  <!-- הופעת התוכן: עולה מלמטה בפייד -->
+  <script src="reveal.js?v=1"></script>
+
   <!-- בלי מילה בודדת בשורה האחרונה של פסקה -->
   <script src="no-orphans.js?v=1"></script>
 
   <!-- OVERVIEW: פתיחה וסגירה, ומעבר לעמוד של פרויקט -->
-  <script src="about.js?v=3"></script>
+  <script src="about.js?v=5"></script>
 
   <!-- העכבר של האתר -->
   <script src="cursor.js?v=3"></script>

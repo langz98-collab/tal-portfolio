@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ILLUSTRATIONS – טל המלך</title>
-  <link rel="stylesheet" href="styles.css?v=164">
+  <title>TAL</title>
+  <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
+  <link rel="icon" href="images/tab-icon-illustrations.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/tab-icon-illustrations.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/tab-icon-illustrations-touch.png">
+  <link rel="stylesheet" href="styles.css?v=185">
   <!-- בעמוד הזה אין קו, אז המעבר מעמוד הבית לא ממשיך כאן -->
   <script>sessionStorage.removeItem("enter-line");</script>
 </head>
@@ -49,7 +53,7 @@
       <!-- 1. קלפי משחק: ארבעה קלפים בשורה (1366 ברוחב, 13 ביניהם) -->
       <div class="work-item gallery-item" style="--width: 1366; --caption-width: 653; --fit: calc(var(--media-height) * 4 * 332 / 462 + 40 * var(--u));">
         <p class="work-caption"><b></b> Illustrations for playing cards featuring a King, Queen, and Joker, inspired by Inca culture and South American deities.</p>
-        <div class="gallery-row" style="--gap: 13.4;">
+        <div class="gallery-row gallery-row--cards" style="--gap: 13.4;">
           <img src="images/other-cards-joker.jpg" alt="קלף הג'וקר" style="--ratio: 298 / 415;">
           <img src="images/other-cards-king.jpg" alt="קלף המלך" style="--ratio: 298 / 415;">
           <img src="images/other-cards-queen.jpg" alt="קלף המלכה" style="--ratio: 298 / 415;">
@@ -124,6 +128,9 @@
 
   <!-- הגלריות הקטנות (המדריכים והקטלוג) -->
   <script src="mini-gallery.js?v=5"></script>
+
+  <!-- הופעת התוכן: עולה מלמטה בפייד -->
+  <script src="reveal.js?v=1"></script>
 
   <!-- בלי מילה בודדת בשורה האחרונה של פסקה -->
   <script src="no-orphans.js?v=1"></script>

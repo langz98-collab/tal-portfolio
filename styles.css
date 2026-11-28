@@ -47,7 +47,6 @@
   --max-project-text: 25px;       /* הטקסט על הפרויקט */
   --max-project-text-small: 22px; /* הטקסט בעמודים DAROM ו-About */
   --max-headline: 38px;           /* הכותרת הגדולה, והטלפון והמייל ב-About */
-  --max-credit: 16px;             /* "Developed within..." הקטן והאפור */
 
   /* ריווחים */
   --space-name-left: calc(23 * var(--u));  /* בין TAL ל-∅ (נקבע לפי מדידה, כדי ששני הרווחים ייראו שווים) */
@@ -76,6 +75,15 @@
 }
 
 /* קבצי הפונטים נמצאים בתיקייה fonts, כדי שכל דפדפן (גם Safari) יציג אותם */
+/* בלי פסי גלילה בכל האתר (הגלילה עצמה עובדת כרגיל, רק הפס לא מוצג) */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @font-face {
   font-family: "ArbelHagilda";
   font-weight: normal;
@@ -157,7 +165,7 @@ body {
 .home {
   min-height: 100vh;
   min-height: 100svh; /* גובה המסך האמיתי בטלפונים */
-  padding-top: 0; /* בפיגמה 10px, אבל הדפדפן כבר מוסיף מרווח מעל הפונט */
+  padding-top: calc(15 * var(--u)); /* מלמעלה עד האותיות: אותו רווח כמו מהפרויקט האחרון עד התחתית (כ-16) */
   padding-bottom: calc(8 * var(--u));
   display: flex;
   flex-direction: column;
@@ -212,8 +220,35 @@ body {
   outline: none; /* במצב פוקוס הצבע הירוק מראה איפה נמצאים */
 }
 
+/*
+  הסימן ∅ בין TAL לטל: מצויר (עיגול וקו אלכסוני) בעובי של העיגולים שליד הפרויקטים (6.03).
+  לא תו של פונט, כדי שייראה אותו דבר בכל מכשיר (באייפון הפונט של התו שונה, והיישור נשבר).
+  הרוחב כמו התו המקורי (65 מתוך 80.4), והעיגול יושב על הקו התחתון של TAL וטל.
+*/
 .home-name__mark {
-  font-family: var(--font-symbol);
+  position: relative;
+  display: block;
+  width: 0.8098em;
+}
+
+.home-name__mark-drawing {
+  position: relative;
+  top: 0.0249em; /* העיגול יורד 2 (מתוך 80.4) מתחת לקו התחתון, כמו בתו המקורי */
+  display: block;
+  width: 100%;
+  height: 0.7214em; /* 58 מתוך 80.4 */
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-muted); /* אפור, ובמצב hover ירוק (למטה) */
+  stroke-width: 6.03;
+  transition: stroke 0.5s var(--ease-next);
+}
+
+/* hover על השם (וגם במעבר האוטומטי בטלפון): הסימן נצבע בירוק */
+.home-name:is(:hover, :focus) .home-name__mark-drawing,
+.home-header.is-active .home-name__mark-drawing,
+.home-name.is-auto .home-name__mark-drawing {
+  stroke: var(--color-accent);
 }
 
 .home-name__hebrew {
@@ -246,7 +281,7 @@ body {
 .home-line {
   position: relative; /* החלון עם התמונה ממוקם בתוך האזור הזה */
   flex: 1;
-  min-height: calc(458 * var(--u));
+  min-height: calc(443 * var(--u)); /* 458 בפיגמה, פחות ה-15 שנוספו מעל הכותרת, כדי שהעמוד עדיין ייכנס במסך */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -449,7 +484,7 @@ body {
 /* 1. העיגול מתרחב לכפסולה */
 .project:is(:hover, :focus-within, .is-auto) .project__tag {
   /* הרוחב של הכפסולה: 112 (כמו בפיגמה). לתווית ארוכה יותר: --tag-width על הפרויקט ב-HTML */
-  width: calc(var(--tag-width, 112.05) * var(--u));
+  width: calc(var(--tag-width, 112.05) * var(--tag-scale, 1) * var(--u));
   border-radius: calc(36.98 * var(--u)) / 50%; /* צורת הכפסולה מפיגמה (העיגול בקצוות, גם בכפסולה ארוכה) */
 }
 
@@ -477,8 +512,14 @@ body {
    מצב hover על השם TAL∅ טל
    ========================================= */
 /* ה-∅ נצבע בירוק (והתמונה שלי נפתחת בתריס, דרך הסקריפט) */
-.home-name:is(:hover, :focus) .home-name__mark {
+.home-name:is(:hover, :focus) .home-name__mark,
+.home-header.is-active .home-name__mark {
   color: var(--color-accent);
+}
+
+/* השם לחיץ: מוביל ל-About & Contact */
+.home-name {
+  cursor: pointer;
 }
 
 /*
@@ -493,7 +534,8 @@ body {
 /* =========================================
    מצב hover על About & Contact: רק הטקסט נצבע בירוק, החץ נשאר לבן
    ========================================= */
-.home-about:is(:hover, :focus) .home-about__text {
+.home-about:is(:hover, :focus) .home-about__text,
+.home-header.is-active .home-about__text {
   color: var(--color-accent);
 }
 
@@ -593,7 +635,9 @@ body {
        (בכל דפדפן הפונט קצת שונה), ו-962.3 הוא המדידה בכרום, למקרה שהסקריפט עוד לא רץ */
     --u: min((100vw - 2 * var(--home-text-gutter)) / var(--home-row-width, 962.3), 100svh / 1100);
     /* הגדלים של הטקסט מחושבים מחדש לפי ה-u החדש */
-    --font-size-tag: calc(25.12 * var(--u));
+    /* בטלפון התווית בתוך הכפסולה גדולה יותר (פי 1.3), וגם הכפסולה הפתוחה רחבה יותר בהתאם */
+    --tag-scale: 1.3;
+    --font-size-tag: calc(25.12 * var(--tag-scale) * var(--u));
     font-size: calc(80.4 * var(--u));
     /* הריווחים במובייל (כולם עד האותיות עצמן, לא עד הקופסה של השורה) */
     --home-edge: 8px;      /* מהקצה העליון עד TAL, ומהפרויקט האחרון עד התחתית */
@@ -1303,6 +1347,24 @@ em.project-text__highlight {
   padding-inline: calc(2 * var(--u));
 }
 
+/* WIKIPEDIA>FOOTBALL במחשב: בעמודה השמאלית קודם הכותרת והטקסט, ומתחתם התמונה (בטלפון התמונה נשארת ראשונה) */
+@media (min-width: 901px) and (orientation: landscape) {
+  .project-cover--wikipedia {
+    order: 1;
+  }
+}
+
+/*
+  במחשב: בסוף כל עמודה שנגללת יש קצת "אוויר", כך שאפשר לגלול את החומר האחרון עוד קצת למעלה,
+  והוא לא נשאר צמוד לתחתית המסך.
+*/
+@media (min-width: 901px) and (orientation: landscape) {
+  .project-panel.is-active,
+  .event-column {
+    padding-bottom: calc(50 * var(--u));
+  }
+}
+
 /* הכיתובים מעל התמונות, וגם השורה האחרונה בתיאור הפרויקט: TheBasics אפור, 18 כמו בפיגמה */
 .work-caption,
 .project-text__credit {
@@ -1313,8 +1375,9 @@ em.project-text__highlight {
   color: var(--color-muted);
 }
 
-/* הכיתובים מעל התמונות: תמיד 18 פיקסלים, בכל גודל מסך ובכל האתר */
-.work-caption {
+/* הכיתובים מעל התמונות, ושורת הקרדיט בתיאור הפרויקט: תמיד 18 פיקסלים, בכל גודל מסך ובכל האתר */
+.work-caption,
+.project-text__credit {
   font-size: 18px;
 }
 
@@ -1838,12 +1901,26 @@ em.project-text__highlight {
   שורה: החומרים אחד ליד השני (החומר הראשון 36 אחרי הקו, כמו בפיגמה).
   השורה העליונה צמודה למטה והתחתונה למעלה, כך שחומרים קטנים יותר מתקרבים לאמצע המסך.
 */
+/* המסילה שנגללת הצידה: בלוקים של שתי שורות, וביניהם חומרים ארוכים (is-tall) בגובה של שתי השורות */
+.birdseye__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--be-gap);
+  width: max-content;
+  padding-inline: calc(36 * var(--u));
+}
+
+.birdseye__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--be-row-gap);
+}
+
 .birdseye__row {
   display: flex;
   align-items: flex-end;
   gap: var(--be-gap);
   width: max-content;
-  padding-inline: calc(36 * var(--u));
 }
 
 .birdseye__item {
@@ -1920,6 +1997,11 @@ em.project-text__highlight {
 /* חומר רחב: קצת יותר קטן, כדי שלא ישתלט על השורה. חומר קטן (data-be-size="small"): עוד יותר */
 .birdseye__item.is-wide .birdseye__media {
   height: calc(var(--be-media-height) * 0.72);
+}
+
+/* חומר ארוך: בגובה של שתי השורות יחד (בלי שורת המספר שלו עצמו) */
+.birdseye__item.is-tall .birdseye__media {
+  height: calc(var(--be-media-height) * 2 + var(--be-caption) + var(--be-row-gap));
 }
 
 .birdseye__item.is-small .birdseye__media {
@@ -2096,6 +2178,17 @@ em.project-text__highlight {
   text-transform: uppercase;
 }
 
+/* הטלפון והמייל: קישורים, אבל נראים כמו טקסט רגיל (בלי צבע אחר ובלי קו). ב-hover בצבע של העמוד */
+.about-contact a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease-next);
+}
+
+.about-contact a:hover {
+  color: var(--color-project-accent);
+}
+
 /* OVERVIEW: למעלה מימין */
 .about-overview {
   position: absolute;
@@ -2105,7 +2198,25 @@ em.project-text__highlight {
   margin: 0;
   transition:
     opacity var(--duration-overview) var(--ease-next),
-    border-radius 0.3s var(--ease-next);
+    border-radius 0.3s var(--ease-next),
+    border-color 0.3s var(--ease-next),
+    color 0.3s var(--ease-next);
+}
+
+/* העין: מצוירת כ"מסכה", כדי שתקבל את הצבע של הטקסט (לבן, ובמצב פתוח בצבע של העמוד) */
+.about-overview__eye {
+  width: calc(24 * var(--bar-u));
+  height: calc(24 * var(--bar-u));
+  background-color: currentColor;
+  -webkit-mask: url("images/eye.svg") center / contain no-repeat;
+  mask: url("images/eye.svg") center / contain no-repeat;
+}
+
+/* OVERVIEW פתוח: פינות עגולות, ובצבע של העמוד (הקו, הטקסט והעין) */
+.is-works-open .about-overview {
+  border-radius: calc(20 * var(--bar-u));
+  border-color: var(--color-project-accent);
+  color: var(--color-project-accent);
 }
 
 /* בטלפון: אין OVERVIEW, והטלפון והמייל בתחתית המסך (לא צמודים לטקסט) */
@@ -2146,7 +2257,7 @@ em.project-text__highlight {
   grid-template-columns: 328fr 330fr; /* כמו בפיגמה */
   align-items: start;
   column-gap: var(--works-gap);
-  padding-bottom: calc(24 * var(--u));
+  padding-bottom: calc(50 * var(--u)); /* "אוויר" בסוף, כמו בשאר העמודות שנגללות */
   overflow-y: auto;
   scrollbar-width: none; /* בלי פס גלילה */
   visibility: hidden;
@@ -2207,7 +2318,8 @@ em.project-text__highlight {
   transition: opacity 0.35s var(--ease-next);
 }
 
-.about-works:has(.about-work:hover) .about-work:not(:hover) > * {
+/* (about.js מסמן: is-hovering על הגריד, ו-is-hovered על העבודה שמתחת לעכבר) */
+.about-works.is-hovering .about-work:not(.is-hovered) > * {
   opacity: 0.5;
 }
 
@@ -2232,7 +2344,7 @@ em.project-text__highlight {
   transition: opacity 0.35s var(--ease-next);
 }
 
-.about-work:is(:hover, :focus-visible) .about-work__name {
+.about-work:is(.is-hovered, :focus-visible) .about-work__name {
   opacity: 1;
 }
 
@@ -2744,6 +2856,16 @@ em.project-text__highlight {
     color: var(--color-project-accent);
     border-color: var(--color-project-accent);
     transition-duration: 0.1s; /* נדלק מהר, נכבה לאט */
+  }
+
+  /*
+    הכפתור של החלק שבו נמצאים עכשיו "דלוק" כל הזמן, בצבע של הפרויקט:
+    בטקסט INFO, ובגלריה GALLERY. כשעוברים, הוא מתחלף בהדרגה.
+  */
+  .section-buttons:not(.is-in-gallery) .section-button--info,
+  .section-buttons.is-in-gallery .section-button--gallery {
+    color: var(--color-project-accent);
+    border-color: var(--color-project-accent);
   }
 
   /* האייקונים מצוירים כ"מסכה", כדי שיקבלו את הצבע של הכפתור */
@@ -3259,7 +3381,7 @@ em.project-text__highlight {
 /* "In collaboration with": קטן ואפור, כמו בפיגמה (16) */
 .event-about__credit {
   font-family: var(--font-caption);
-  font-size: min(16 * var(--u), var(--max-credit));
+  font-size: 18px; /* כמו הכיתובים מעל התמונות */
   color: var(--color-muted);
 }
 
@@ -3675,14 +3797,27 @@ em.project-text__highlight {
     color: var(--color-project-accent); /* הגובה המדויק (מול החץ) נקבע ב-event-tabs.js */
   }
 
-  /* המסגרת של המספר: קו לבן בעובי 3, פינות עגולות (כמו הכפתורים) */
+  /* המסגרת של המספר: קו לבן בעובי 3, פינות עגולות (כמו הכפתורים). היא כפתור: לחיצה עוברת לחלק הבא */
   .section-now__count {
     display: flex;
     align-items: center;
+    margin: 0;
     padding: 6px 9px; /* 8 ו-12 פחות 3 של הקו */
     border: 3px solid var(--color-text);
     border-radius: 20px;
+    background: none;
     color: var(--color-text);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s var(--ease-next), color 0.2s var(--ease-next);
+  }
+
+  /* בזמן הלחיצה: המסגרת מתמלאת בלבן (כמו לחיצה על כפתור באתר) */
+  .section-now__count:active {
+    background-color: var(--color-text);
+    color: var(--color-background);
   }
 
   .section-now__line {
@@ -3846,6 +3981,12 @@ em.project-text__highlight {
 
 .gallery-item .work-caption {
   max-width: calc(var(--caption-width, 2000) * var(--u));
+  font-size: 20px; /* 2 יותר מהכיתובים בשאר העמודים (18) */
+}
+
+/* המספר (1 >) מעל כל עבודה: לבן. הטקסט שאחריו נשאר אפור */
+.gallery-item .work-caption b {
+  color: var(--color-text);
 }
 
 /* התמונות (חוץ מהגלריות הקטנות): ברוחב שלהן, בפרופורציות מהפיגמה (--ratio) */
@@ -3933,6 +4074,7 @@ em.project-text__highlight {
 
   .gallery-item .work-caption {
     max-width: none;
+    font-size: 17px; /* 4 יותר מהכיתובים בשאר העמודים (13) */
   }
 
   /* החץ לפרויקט הבא: בטלפון הוא בסוף העמוד (mobile-next) */
@@ -3950,6 +4092,16 @@ em.project-text__highlight {
     height: 62px;
     padding: 0 8px;
     background-color: var(--color-background);
+  }
+
+  /* הקלפים: בטלפון שניים בשורה (2×2) */
+  .gallery-row--cards {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .gallery-row--cards img {
+    flex: 0 0 calc(50% - 6px);
   }
 
   /* הגלריות: בטלפון התמונות הקטנות בשורה מתחת לתמונה הגדולה (כמו בעמודי הפרויקטים) */

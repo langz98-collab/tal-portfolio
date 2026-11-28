@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HED ARTZI – טל המלך</title>
-  <link rel="stylesheet" href="styles.css?v=164">
+  <title>TAL</title>
+  <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
+  <link rel="icon" href="images/tab-icon-hed-artzi.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/tab-icon-hed-artzi.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/tab-icon-hed-artzi-touch.png">
+  <link rel="stylesheet" href="styles.css?v=185">
   <!-- מגיעים מעמוד הבית? הקו מתחיל איפה שהקו של עמוד הבית נגמר (event-tabs.js ממשיך את המעבר) -->
   <script>
     {
@@ -62,8 +66,9 @@
       <!--
         בטלפון (רק בעמודי ה-case study): במקום INFO ו-GALLERY, השם של החלק שבו נמצאים עכשיו, ומספרו בתוך מסגרת.
         נשאר למעלה כל הגלילה, ומתחלף כשמגיעים לחלק הבא (event-tabs.js).
+        לחיצה על המסגרת עם המספר: גלילה לחלק הבא (מהאחרון: חזרה להתחלה).
       -->
-      <p class="section-now"><span class="section-now__name">BACKGROUND</span><span class="section-now__count"><span class="section-now__count-text">1/3</span></span></p>
+      <p class="section-now"><span class="section-now__name">BACKGROUND</span><button class="section-now__count" type="button" aria-label="מעבר לחלק הבא"><span class="section-now__count-text">1/3</span></button></p>
 
       <!-- הלשוניות והחץ לפרויקט הבא (כמו בעמוד פרויקט) -->
       <div class="project-top event-top">
@@ -71,7 +76,7 @@
         <nav class="project-tabs event-tabs">
           <button class="project-tab is-active" type="button" data-tab="background">BACKGROUND</button>
           <button class="project-tab" type="button" data-tab="event">INDUSTRIAL PEACE<span class="project-tab__count"> (3)</span></button>
-          <button class="project-tab" type="button" data-tab="music">MUSIC &amp; MERCH<span class="project-tab__count"> (4)</span></button>
+          <button class="project-tab" type="button" data-tab="music">MUSIC &amp; MERCH<span class="project-tab__count"> (5)</span></button>
         </nav>
 
         <!--
@@ -149,9 +154,14 @@
 
     <!-- ===== MUSIC & MERCH ===== -->
     <div class="event-columns" data-tab="music">
-      <button class="panel-title" type="button" aria-expanded="true">MUSIC &amp; MERCH (4)</button>
-      <!-- עמודה 1: השקית עם התקליט -->
+      <button class="panel-title" type="button" aria-expanded="true">MUSIC &amp; MERCH (5)</button>
+      <!-- עמודה 1: הטקסט על עטיפות התקליטים, ומתחתיו השקית עם התקליט -->
       <div class="event-column">
+        <div class="event-about__text">
+          <p>
+            Hed Artzi's rich history and its association with some of <em class="event-about__highlight">Israel's most iconic artists made it important to preserve the cultural value and visual identity of the original album covers</em>. Rather than redesigning them entirely, we chose to work with the existing imagery, fragmenting and rearranging it to introduce the new visual language while maintaining the covers' original character and significance.
+          </p>
+        </div>
         <div class="work-item">
           <p class="work-caption"><b></b> A Bag Containing a Vinyl Record, with a Sticker and Receipt.</p>
           <div class="work-crop" style="--ratio: 670 / 785; --crop-left: -6.96%; --crop-width: 110.77%;">
@@ -159,7 +169,7 @@
           </div>
         </div>
       </div>
-      <!-- עמודה 2: המדבקות, ומתחתן עטיפות התקליטים -->
+      <!-- עמודה 2: המדבקות, עטיפות התקליטים, ואריזת הדיסק -->
       <div class="event-column">
         <div class="work-item">
           <p class="work-caption"><b></b> Stickers for Distribution in Public Spaces.</p>
@@ -168,13 +178,20 @@
           </div>
         </div>
         <div class="work-item">
-          <p class="work-caption"><b></b> The record sleeve designs reinterpret the original covers through cutting, and visual distortion.<br>Recognizing the iconic status of album covers, we aimed to disrupt their familiar imagery while preserving their visual value.</p>
-          <div class="work-collage work-collage--sleeves">
+          <p class="work-caption"><b></b> Record sleeve designs.</p>
+          <div class="work-collage work-collage--sleeves" data-be-size="tall">
             <img src="images/hed-artzi-sleeve-transparent.png" alt="עטיפת תקליט שקופה" style="--x: 38.73%; --y: 51.61%; --w: 61.58%; --a: 1.0000; --r: 6.67deg;">
             <img src="images/hed-artzi-sleeve-3.png" alt="עטיפת תקליט עם עיצוב מחדש של הכריכה" style="--x: 46.04%; --y: 20.28%; --w: 63.08%; --a: 1.0000; --r: -8.54deg;">
             <img class="work-collage__sticker" src="images/hed-artzi-sticker.png" alt="מדבקה אדומה" style="--x: 28.12%; --y: 27.82%; --w: 23.09%; --a: 1.0291; --r: -8.54deg;">
             <img src="images/hed-artzi-lp.png" alt="תקליט שחור עם תווית אדומה" style="--x: 63.82%; --y: 76.60%; --w: 52.46%; --a: 1.0000; --r: 19.1deg;">
             <img src="images/hed-artzi-sleeve-1.png" alt="עטיפת תקליט נוספת" style="--x: 33.49%; --y: 80.27%; --w: 56.89%; --a: 1.0000; --r: -11.36deg;">
+          </div>
+        </div>
+        <!-- אריזת הדיסק (Digipak) עם ההקלטות מהאירוע -->
+        <div class="work-item">
+          <p class="work-caption"><b></b> CD featuring live recordings from the event.</p>
+          <div class="work-crop" style="--ratio: 670 / 503;">
+            <img src="images/hed-artzi-cd.jpg" alt="אריזת דיסק אדומה ושחורה, פתוחה וסגורה">
           </div>
         </div>
       </div>
@@ -198,6 +215,9 @@
 
   </main>
 
+  <!-- הופעת התוכן: עולה מלמטה בפייד -->
+  <script src="reveal.js?v=1"></script>
+
   <!-- בלי מילה בודדת בשורה האחרונה של פסקה -->
   <script src="no-orphans.js?v=1"></script>
 
@@ -205,10 +225,10 @@
   <script src="hed-voice.js?v=6"></script>
 
   <!-- הלשוניות: לחיצה על לשונית מראה את התוכן שלה -->
-  <script src="event-tabs.js?v=26"></script>
+  <script src="event-tabs.js?v=30"></script>
 
   <!-- OVERVIEW במבט מעוף הציפור: כל החומרים יחד -->
-  <script src="birdseye.js?v=9"></script>
+  <script src="birdseye.js?v=10"></script>
 
   <!-- העכבר של האתר: עיגול לבן שנהיה אדום על דברים לחיצים -->
   <script src="cursor.js?v=3"></script>

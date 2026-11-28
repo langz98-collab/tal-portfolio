@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIEW – טל המלך</title>
-  <link rel="stylesheet" href="styles.css?v=164">
+  <title>TAL</title>
+  <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
+  <link rel="icon" href="images/tab-icon-view.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/tab-icon-view.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/tab-icon-view-touch.png">
+  <link rel="stylesheet" href="styles.css?v=185">
   <!-- מגיעים מעמוד הבית? הקו מתחיל איפה שהקו של עמוד הבית נגמר (event-tabs.js ממשיך את המעבר) -->
   <script>
     {
@@ -58,8 +62,9 @@
       <!--
         בטלפון (רק בעמודי ה-case study): במקום INFO ו-GALLERY, השם של החלק שבו נמצאים עכשיו, ומספרו בתוך מסגרת.
         נשאר למעלה כל הגלילה, ומתחלף כשמגיעים לחלק הבא (event-tabs.js).
+        לחיצה על המסגרת עם המספר: גלילה לחלק הבא (מהאחרון: חזרה להתחלה).
       -->
-      <p class="section-now"><span class="section-now__name">BACKGROUND</span><span class="section-now__count"><span class="section-now__count-text">1/5</span></span></p>
+      <p class="section-now"><span class="section-now__name">BACKGROUND</span><button class="section-now__count" type="button" aria-label="מעבר לחלק הבא"><span class="section-now__count-text">1/5</span></button></p>
 
       <!-- הלשוניות והחץ לפרויקט הבא -->
       <div class="project-top event-top">
@@ -248,11 +253,14 @@
 
   </main>
 
+  <!-- הופעת התוכן: עולה מלמטה בפייד -->
+  <script src="reveal.js?v=1"></script>
+
   <!-- בלי מילה בודדת בשורה האחרונה של פסקה -->
   <script src="no-orphans.js?v=1"></script>
 
   <!-- הלשוניות: לחיצה על לשונית גולשת הצידה אל התוכן שלה (כמו בעמוד של הד ארצי) -->
-  <script src="event-tabs.js?v=26"></script>
+  <script src="event-tabs.js?v=30"></script>
 
   <!-- העכבר של האתר: עיגול לבן שנהיה תכלת על דברים לחיצים -->
   <script src="cursor.js?v=3"></script>

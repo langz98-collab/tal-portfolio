@@ -10,6 +10,7 @@
   data-be-label: מה שמופיע ב-hover במקום שם הלשונית (ריק: בלי כלום)
   data-be-text: התיאור שמופיע בלחיצה במקום הכיתוב (ריק: בלי תיאור)
   data-be-size="small": החומר קטן יותר
+  data-be-size="tall": חומר ארוך במיוחד, בגובה של שתי השורות יחד (למשל עטיפות התקליטים בהד ארצי)
 
   בעמוד About (data-birdseye-sources): כל החומרים מכל הפרויקטים, וב-hover השם של הפרויקט בצבע שלו.
 
@@ -57,6 +58,7 @@
       color: extra.project?.color,
       text: source.dataset.beText ?? text,
       small: source.dataset.beSize === "small",
+      tall: source.dataset.beSize === "tall",
       element,
       ...extra,
     });
@@ -131,17 +133,23 @@
   const view = document.createElement("div");
   view.className = "birdseye";
   view.setAttribute("aria-hidden", "true");
-  const rows = [document.createElement("div"), document.createElement("div")];
-  rows.forEach((row) => {
+  // המסילה שנגללת הצידה: בתוכה "בלוקים" של שתי שורות, וביניהם חומרים ארוכים בגובה של שתי השורות
+  const track = document.createElement("div");
+  track.className = "birdseye__track";
+  view.append(track);
+
+  function makeRow() {
+    const row = document.createElement("div");
     row.className = "birdseye__row";
-    view.append(row);
-  });
+    return row;
+  }
 
   const materialOf = new Map(); // לכל חומר בתצוגה: המידע שלו
   const items = materials.map((material) => {
     const item = document.createElement("figure");
     item.className = "birdseye__item";
     item.classList.toggle("is-small", material.small);
+    item.classList.toggle("is-tall", material.tall);
     item.innerHTML = `
       <figcaption class="birdseye__caption">
         <span class="birdseye__number"></span>
@@ -205,33 +213,65 @@
     }
   }
 
+  /*
+    החלוקה לשורות: חומר ארוך (is-tall) עומד לבד, בגובה של שתי השורות.
+    כל החומרים שלפניו (ואחריו) הם "בלוק" של שתי שורות, וכל בלוק מתחלק לשתי שורות באורך דומה.
+  */
   function layout() {
+    // מודדים את כולם בשורה אחת
+    const measureRow = makeRow();
+    track.replaceChildren(measureRow);
     order.forEach((item, index) => {
-      rows[0].append(item); // מודדים את כולם בשורה אחת
+      measureRow.append(item);
       item.querySelector(".birdseye__number").textContent = `${index + 1} >`;
       item.classList.remove("is-wide");
     });
     // חומר רחב (יותר מפי 1.6 מהגובה שלו) קצת יותר קטן, כדי שלא ישתלט על השורה
     order.forEach((item) => {
+      if (item.classList.contains("is-tall")) return;
       const box = item.querySelector(".birdseye__media > *").getBoundingClientRect();
       if (box.height && box.width / box.height > 1.6) item.classList.add("is-wide");
     });
-    const widths = order.map((item) => item.getBoundingClientRect().width);
-    const gap = parseFloat(getComputedStyle(rows[0]).columnGap) || 0;
-    const total = widths.reduce((sum, width) => sum + width + gap, 0);
+    const widthOf = new Map(order.map((item) => [item, item.getBoundingClientRect().width]));
+    const gap = parseFloat(getComputedStyle(measureRow).columnGap) || 0;
 
-    let best = order.length;
-    let bestDifference = Infinity;
-    let first = 0;
-    for (let split = 0; split <= order.length; split++) {
-      const difference = Math.abs(total - 2 * first);
-      if (difference < bestDifference) {
-        bestDifference = difference;
-        best = split;
+    // בלוק אחד: שתי שורות, ונקודת החלוקה שבה האורכים הכי קרובים
+    function makeBlock(list) {
+      const block = document.createElement("div");
+      block.className = "birdseye__block";
+      const blockRows = [makeRow(), makeRow()];
+      block.append(...blockRows);
+      const total = list.reduce((sum, item) => sum + widthOf.get(item) + gap, 0);
+      let best = list.length;
+      let bestDifference = Infinity;
+      let first = 0;
+      for (let split = 0; split <= list.length; split++) {
+        const difference = Math.abs(total - 2 * first);
+        if (difference < bestDifference) {
+          bestDifference = difference;
+          best = split;
+        }
+        if (split < list.length) first += widthOf.get(list[split]) + gap;
       }
-      if (split < order.length) first += widths[split] + gap;
+      list.forEach((item, i) => blockRows[i < best ? 0 : 1].append(item));
+      return block;
     }
-    order.slice(best).forEach((item) => rows[1].append(item));
+
+    track.replaceChildren();
+    let segment = [];
+    const flush = () => {
+      if (segment.length) track.append(makeBlock(segment));
+      segment = [];
+    };
+    order.forEach((item) => {
+      if (item.classList.contains("is-tall")) {
+        flush();
+        track.append(item);
+      } else {
+        segment.push(item);
+      }
+    });
+    flush();
   }
 
   // כל פעם שתמונה או סרטון נטענים (ומשנים את הרוחב שלהם), מחלקים מחדש

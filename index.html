@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>טל המלך</title>
-  <link rel="stylesheet" href="styles.css?v=164">
+  <title>TAL</title>
+  <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
+  <link rel="icon" href="images/tab-icon-home.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="images/tab-icon-home.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/tab-icon-home-touch.png">
+  <link rel="stylesheet" href="styles.css?v=185">
   <!-- חוזרים מעמוד פרויקט? העמוד מתחיל באמצע הגלילה (הסקריפט בסוף העמוד ממשיך את המעבר) -->
   <script>
     if (sessionStorage.getItem("return-home")) {
@@ -23,10 +27,13 @@
   <!-- עמוד הבית: שם, קו אנכי ורשימת פרויקטים (הטקסט באנגלית, לכן משמאל לימין) -->
   <main class="home" dir="ltr">
 
-    <!-- הכותרת -->
+    <!--
+      הכותרת: TAL∅טל ו-About & Contact הם יחידה אחת.
+      hover על אחד מהם: שניהם נצבעים, והתריס נפתח עם התמונה שלי. לחיצה על אחד מהם: עמוד About & Contact.
+    -->
     <header class="home-header">
-      <h1 class="home-name" data-project="about" tabindex="0"><span class="home-name__latin">TAL</span><span class="home-name__mark">∅</span><span class="home-name__hebrew" lang="he">טל</span></h1>
-      <a class="home-about" href="about.html"><span class="home-about__text">Ab0Ut &amp; C0NtACT</span><span class="home-arrow"><img src="images/home-arrow.svg" alt=""></span></a>
+      <h1 class="home-name" data-project="about" tabindex="0"><span class="home-name__latin">TAL</span><span class="home-name__mark" role="img" aria-label="∅"><svg class="home-name__mark-drawing" viewBox="0 15 65.11 58" aria-hidden="true"><circle cx="32.06" cy="44" r="24.99"/><path d="M4.56 72L60.56 16"/></svg></span><span class="home-name__hebrew" lang="he">טל</span></h1>
+      <a class="home-about" href="about.html" data-project="about"><span class="home-about__text">Ab0Ut &amp; C0NtACT</span><span class="home-arrow"><img src="images/home-arrow.svg?v=3" alt=""></span></a>
     </header>
 
     <!-- האזור שבאמצע: הקו, ובמצב hover התמונה של הפרויקט -->
@@ -42,7 +49,7 @@
             <img data-project="hed-artzi" src="images/project-hed-artzi.png" alt="HED ARTZI">
             <img data-project="wikipedia-football" src="images/project-wikipedia-football.png" alt="WIKIPEDIA>FOOTBALL">
             <img data-project="darom" src="images/project-darom.png" alt="DAROM FILM FESTIVAL">
-            <img data-project="other" src="images/other-self-portrait.jpg" alt="ILLUSTRATIONS">
+            <img data-project="other" src="images/project-illustrations.jpg" alt="ILLUSTRATIONS">
           </div>
         </div>
       </div>
@@ -97,7 +104,8 @@
   -->
   <script>
     const previewWindow = document.querySelector(".preview-window");
-    const previewTriggers = document.querySelectorAll(".home-name, .project");
+    const previewTriggers = document.querySelectorAll(".home-name, .home-about, .project");
+    const homeHeader = document.querySelector(".home-header");
     let hoveredTrigger = null;
     let autoTrigger = null; // בטלפון: מה שמוצג עכשיו במעבר האוטומטי (ראו למטה)
 
@@ -105,6 +113,9 @@
     function updatePreview() {
       const focusedTrigger = [...previewTriggers].find((trigger) => trigger.contains(document.activeElement));
       const activeTrigger = hoveredTrigger || focusedTrigger || autoTrigger;
+
+      // השם ו-About & Contact הם יחידה אחת: כשאחד מהם פעיל, שניהם נצבעים
+      homeHeader.classList.toggle("is-active", !!activeTrigger && homeHeader.contains(activeTrigger));
 
       if (activeTrigger) {
         previewWindow.dataset.showing = activeTrigger.dataset.project;
@@ -245,7 +256,8 @@
         const name = project.querySelector(".project__name").getBoundingClientRect();
         const tag = project.querySelector(".project__tag").getBoundingClientRect();
         // הכפסולה כשהיא פתוחה (112, או --tag-width), כדי שגם אז השורה תיכנס במסך
-        const openTagWidth = (parseFloat(getComputedStyle(project).getPropertyValue("--tag-width")) || 112.05) * u;
+        const tagScale = parseFloat(getComputedStyle(project).getPropertyValue("--tag-scale")) || 1; // בטלפון הכפסולה רחבה יותר
+        const openTagWidth = (parseFloat(getComputedStyle(project).getPropertyValue("--tag-width")) || 112.05) * tagScale * u;
         widest = Math.max(widest, tag.left + openTagWidth - name.left);
       });
       homePage.style.setProperty("--home-row-width", widest / u);
@@ -274,7 +286,15 @@
     const desktopLayout = window.matchMedia("(min-width: 901px) and (orientation: landscape)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    document.querySelectorAll(".project__link").forEach((link) => {
+    // הפרויקטים, וגם About & Contact
+    // לחיצה על השם TAL∅טל: כמו לחיצה על About & Contact
+    const aboutLink = document.querySelector(".home-about");
+    document.querySelector(".home-name").addEventListener("click", () => aboutLink.click());
+    document.querySelector(".home-name").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") aboutLink.click();
+    });
+
+    document.querySelectorAll(".project__link, .home-about").forEach((link) => {
       link.addEventListener("click", (event) => {
         if (!desktopLayout.matches || reducedMotion.matches) return; // מעבר רגיל
         event.preventDefault();

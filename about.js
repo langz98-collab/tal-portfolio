@@ -45,6 +45,19 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setWorksOpen(false);
 });
 
+/* ---------- hover על עבודה: כל השאר חצי שקופות, ומעל העבודה השם של הפרויקט ----------
+   מסמנים בסקריפט (ולא רק ב-CSS), כי בחלק מהדפדפנים (Safari) המצב לא תמיד חוזר כשהעכבר יוצא. */
+works.querySelectorAll(".about-work").forEach((work) => {
+  work.addEventListener("pointerenter", () => {
+    works.classList.add("is-hovering");
+    work.classList.add("is-hovered");
+  });
+  work.addEventListener("pointerleave", () => {
+    work.classList.remove("is-hovered");
+    works.classList.toggle("is-hovering", !!works.querySelector(".is-hovered"));
+  });
+});
+
 /* ---------- לחיצה על עבודה: מעבר לעמוד של הפרויקט ---------- */
 const root = document.documentElement;
 const exitDuration = 600; // כמו --duration-page-out ב-CSS
@@ -74,3 +87,17 @@ works.querySelectorAll(".about-work").forEach((work) => {
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) root.classList.remove("is-leaving-page");
 });
+
+/* ---------- מגיעים מעמוד הבית (הסקריפט הקטן בראש העמוד מוסיף is-entering) ----------
+   כמו בעמודי הפרויקטים: הגלילה ממשיכה. הקו כבר לכל הגובה ונכנס בעדינות למקום שלו,
+   והעמודה עולה מלמטה ונעצרת במקום שלה. */
+const enterDuration = 1000; // כמו --duration-page-in ב-CSS
+
+if (root.classList.contains("is-entering")) {
+  sessionStorage.removeItem("enter-line"); // ברענון של העמוד המעבר לא חוזר
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.classList.add("is-arriving");
+    root.classList.remove("is-entering");
+  }));
+  setTimeout(() => root.classList.remove("is-arriving"), enterDuration);
+}
