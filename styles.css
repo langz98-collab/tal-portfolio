@@ -2178,15 +2178,10 @@ em.project-text__highlight {
   text-transform: uppercase;
 }
 
-/* הטלפון והמייל: קישורים, אבל נראים כמו טקסט רגיל (בלי צבע אחר ובלי קו). ב-hover בצבע של העמוד */
-.about-contact a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s var(--ease-next);
-}
-
-.about-contact a:hover {
-  color: var(--color-project-accent);
+/* הטלפון והמייל: אפשר לסמן ולהעתיק אותם (לחיצה ארוכה בטלפון) */
+.about-contact {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 /* OVERVIEW: למעלה מימין */

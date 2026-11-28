@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TAL</title>
+  <!-- בטלפון: הטלפון והמייל לא הופכים לקישורים לבד (לחיצה לא פותחת חיוג או מייל) -->
+  <meta name="format-detection" content="telephone=no, email=no">
   <!-- האייקון בלשונית: עיגול בצבע של העמוד -->
   <link rel="icon" href="images/tab-icon-about.png" type="image/png" sizes="64x64">
   <link rel="icon" href="images/tab-icon-about.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/tab-icon-about-touch.png">
-  <link rel="stylesheet" href="styles.css?v=185">
+  <link rel="stylesheet" href="styles.css?v=186">
   <!-- מגיעים מעמוד הבית? הקו מתחיל איפה שהקו של עמוד הבית נגמר (about.js ממשיך את המעבר) -->
   <script>
     {
@@ -61,13 +63,10 @@
           </p>
         </div>
 
-        <!--
-          פרטי הקשר: בתחתית העמודה. קישורים "שקטים" (בלי צבע וקו), כדי שהטלפון והמחשב יזהו אותם:
-          לחיצה פותחת חיוג או מייל, ולחיצה ארוכה מציעה להעתיק את המספר או את הכתובת.
-        -->
+        <!-- פרטי הקשר: בתחתית העמודה. טקסט רגיל (לא קישורים), שאפשר לסמן ולהעתיק -->
         <p class="about-contact">
-          <a href="tel:+972535291463">0535291463</a><br>
-          <a href="mailto:langz98@gmail.com">langz98@gmail.com</a>
+          0535291463<br>
+          langz98@gmail.com
         </p>
       </div>
     </section>
