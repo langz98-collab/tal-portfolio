@@ -395,7 +395,18 @@
     };
   }
 
-  items.forEach((item) => item.addEventListener("click", () => openFocus(item)));
+  items.forEach((item) => {
+    item.addEventListener("click", () => openFocus(item));
+    // ניווט במקלדת: אפשר לעבור בין החומרים בחיצים, לפי הסדר (המספרים), ו-Enter פותח את החומר
+    item.tabIndex = 0;
+    item.setAttribute("role", "button");
+    item.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (focusedItem) closeFocus();
+      else openFocus(item);
+    });
+  });
   focus.addEventListener("click", closeFocus);
   // Esc: קודם סוגרים את החומר הגדול (ורק בלחיצה נוספת יוצאים מ-OVERVIEW)
   document.addEventListener("keydown", (event) => {

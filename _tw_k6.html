@@ -1,0 +1,6 @@
+<!doctype html><body><iframe id="g" src="darom.html" style="width:1440px;height:900px"></iframe><iframe id="h" src="hed-artzi.html" style="width:1440px;height:900px"></iframe><pre id="out"></pre><script>
+function run(fr,tag){fr.onload=()=>setTimeout(()=>{const d=fr.contentDocument,w=fr.contentWindow;const k=key=>d.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true}));
+d.querySelector('.overview-button').click();setTimeout(()=>{const log=[];for(let i=0;i<7;i++){k('ArrowRight');const a=d.activeElement;log.push(a.classList.contains('birdseye__item')?a.querySelector('.birdseye__number').textContent:(a.className.split(' ')[0]))}
+const a=d.activeElement;a.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+out.textContent+=tag+': '+log.join(' ')+' | enter opens: '+!!d.querySelector('.birdseye__item.is-focused')+'\n'},1500)},2500)}
+run(g,'DAROM');run(h,'HED');</script>

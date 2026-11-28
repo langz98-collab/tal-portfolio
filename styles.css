@@ -245,7 +245,7 @@ body {
 }
 
 /* hover על השם (וגם במעבר האוטומטי בטלפון): הסימן נצבע בירוק */
-.home-name:is(:hover, :focus) .home-name__mark-drawing,
+.home-name:is(:is(:hover, .is-key-hover), :focus) .home-name__mark-drawing,
 .home-header.is-active .home-name__mark-drawing,
 .home-name.is-auto .home-name__mark-drawing {
   stroke: var(--color-accent);
@@ -476,20 +476,20 @@ body {
 /* =========================================
    מצב hover של פרויקט (גם בלחיצה בטלפון, ובמעבר האוטומטי בטלפון: is-auto)
    ========================================= */
-.project:is(:hover, :focus-within, .is-auto) {
+.project:is(:is(:hover, .is-key-hover), :focus-within, .is-auto) {
   gap: calc(10.05 * var(--u));
   color: var(--color-accent);
 }
 
 /* 1. העיגול מתרחב לכפסולה */
-.project:is(:hover, :focus-within, .is-auto) .project__tag {
+.project:is(:is(:hover, .is-key-hover), :focus-within, .is-auto) .project__tag {
   /* הרוחב של הכפסולה: 112 (כמו בפיגמה). לתווית ארוכה יותר: --tag-width על הפרויקט ב-HTML */
   width: calc(var(--tag-width, 112.05) * var(--tag-scale, 1) * var(--u));
   border-radius: calc(36.98 * var(--u)) / 50%; /* צורת הכפסולה מפיגמה (העיגול בקצוות, גם בכפסולה ארוכה) */
 }
 
 /* 2. ואחרי שהתרחב, התווית מופיעה */
-.project:is(:hover, :focus-within, .is-auto) .project__tag-text {
+.project:is(:is(:hover, .is-key-hover), :focus-within, .is-auto) .project__tag-text {
   opacity: 1;
   /* מתחילה להופיע מיד, בהדרגה, יחד עם ההתרחבות, ונראית במלואה כשהכפסולה פתוחה */
   transition: opacity var(--duration-tag) ease;
@@ -512,7 +512,7 @@ body {
    מצב hover על השם TAL∅ טל
    ========================================= */
 /* ה-∅ נצבע בירוק (והתמונה שלי נפתחת בתריס, דרך הסקריפט) */
-.home-name:is(:hover, :focus) .home-name__mark,
+.home-name:is(:is(:hover, .is-key-hover), :focus) .home-name__mark,
 .home-header.is-active .home-name__mark {
   color: var(--color-accent);
 }
@@ -534,7 +534,7 @@ body {
 /* =========================================
    מצב hover על About & Contact: רק הטקסט נצבע בירוק, החץ נשאר לבן
    ========================================= */
-.home-about:is(:hover, :focus) .home-about__text,
+.home-about:is(:is(:hover, .is-key-hover), :focus) .home-about__text,
 .home-header.is-active .home-about__text {
   color: var(--color-accent);
 }
@@ -931,7 +931,7 @@ body {
 }
 
 /* hover: החץ נהיה ירוק, כמו החץ לפרויקט הבא */
-.project-home:hover .project-header__back-icon {
+.project-home:is(:hover, .is-key-hover) .project-header__back-icon {
   background-color: var(--color-project-accent);
 }
 
@@ -942,18 +942,18 @@ body {
 }
 
 /* hover על החץ: שם הפרויקט גולש ימינה ונעלם, ו-HOME נכנס במקומו */
-.project-home:hover .project-header__name {
+.project-home:is(:hover, .is-key-hover) .project-header__name {
   opacity: 0;
   transform: translateX(calc(40 * var(--bar-u)));
 }
 
-.project-home:hover .project-header__home {
+.project-home:is(:hover, .is-key-hover) .project-header__home {
   opacity: 1;
   transform: none;
 }
 
 /* כשהמצב פתוח, גם המילה HOME היא חלק מהקישור */
-.project-home:hover .project-header__title {
+.project-home:is(:hover, .is-key-hover) .project-header__title {
   pointer-events: auto;
 }
 
@@ -1002,7 +1002,7 @@ body {
 }
 
 /* hover: הפינות מתעגלות (ההפך מהלשוניות, שבהן הפינות נהיות ישרות) */
-.overview-button:hover {
+.overview-button:is(:hover, .is-key-hover) {
   border-radius: calc(20 * var(--bar-u));
 }
 
@@ -1144,7 +1144,7 @@ em.project-text__highlight {
 }
 
 /* hover: הפינות כמעט ישרות */
-.project-tab:hover {
+.project-tab:is(:hover, .is-key-hover) {
   border-radius: calc(2 * var(--bar-u));
 }
 
@@ -1252,26 +1252,26 @@ em.project-text__highlight {
 
 /* ---------- hover על האזור של הפרויקט הבא ---------- */
 /* 1. החץ נהיה ירוק ומתארך שמאלה עד השם (הרוחב מחושב בסקריפט, ב---next-arrow-long) */
-.project-next:hover .project-next__icon {
+.project-next:is(:hover, .is-key-hover) .project-next__icon {
   width: var(--next-arrow-long, calc(68.25 * var(--bar-u)));
   background-color: var(--color-project-accent);
 }
 
 /* האזור הלחיץ של החץ מתרחב מיד עד השם (רק הציור של החץ מתארך באנימציה), כדי שלא יהיה חור באמצע */
-.project-next:hover .project-next__arrow {
+.project-next:is(:hover, .is-key-hover) .project-next__arrow {
   justify-content: flex-end;
   width: var(--next-arrow-long, auto);
 }
 
 /* 2. הלשוניות גולשות שמאלה ונעלמות... */
-.project-top:has(.project-next:hover) .project-tabs {
+.project-top:has(.project-next:is(:hover, .is-key-hover)) .project-tabs {
   opacity: 0;
   transform: translateX(calc(-40 * var(--bar-u)));
   pointer-events: none;
 }
 
 /* ...ובמקומן נכנס השם של הפרויקט הבא, שעכשיו גם הוא חלק מהאזור */
-.project-next:hover .project-next-label {
+.project-next:is(:hover, .is-key-hover) .project-next-label {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -1284,8 +1284,8 @@ em.project-text__highlight {
   transition: opacity var(--duration-next) var(--ease-next);
 }
 
-.project-page:has(.project-next:hover) .project-panel,
-.project-page:not(.is-overview):has(.project-next:hover) .project-info {
+.project-page:has(.project-next:is(:hover, .is-key-hover)) .project-panel,
+.project-page:not(.is-overview):has(.project-next:is(:hover, .is-key-hover)) .project-info {
   opacity: 0.4;
 }
 
@@ -1691,7 +1691,7 @@ em.project-text__highlight {
   mask: url("images/mic.svg") center / contain no-repeat;
 }
 
-.hed-voice__mic:hover,
+.hed-voice__mic:is(:hover, .is-key-hover),
 .hed-voice__mic.is-on {
   color: var(--voice-color);
 }
@@ -1770,17 +1770,17 @@ em.project-text__highlight {
 }
 
 /* hover: ירוק, כמו המילים המודגשות. הרצועה גדלה יחד עם הקו שזז, כדי שהעכבר יישאר בתוכה */
-.full-view:hover {
+.full-view:is(:hover, .is-key-hover) {
   width: calc(86 * var(--u) + var(--full-view-hint));
   color: var(--color-project-accent);
 }
 
 /* ...והקו עם כל התוכן זזים טיפה ימינה, כרמז לכך שהתצוגה הרגילה תיפתח */
-.is-overview:has(.full-view:hover) .project-divider {
+.is-overview:has(.full-view:is(:hover, .is-key-hover)) .project-divider {
   left: calc(80 * var(--u) + var(--full-view-hint));
 }
 
-.is-overview:has(.full-view:hover) .project-work {
+.is-overview:has(.full-view:is(:hover, .is-key-hover)) .project-work {
   left: calc(120 * var(--u) + var(--full-view-hint));
 }
 
@@ -1942,7 +1942,7 @@ em.project-text__highlight {
 }
 
 /* hover על חומר: כל השאר חצי שקופים */
-.birdseye:has(.birdseye__item:hover) .birdseye__item:not(:hover) {
+.birdseye:has(.birdseye__item:is(:hover, .is-key-hover)) .birdseye__item:not(:is(:hover, .is-key-hover)) {
   opacity: 0.5;
 }
 
@@ -1969,7 +1969,7 @@ em.project-text__highlight {
   transition: opacity 0.35s var(--ease-next);
 }
 
-.birdseye__item:hover .birdseye__text {
+.birdseye__item:is(:hover, .is-key-hover) .birdseye__text {
   opacity: 1;
 }
 
@@ -2503,7 +2503,7 @@ em.project-text__highlight {
   transform: translate(-50%, -50%);
 }
 
-.reel__play:hover {
+.reel__play:is(:hover, .is-key-hover) {
   color: var(--color-project-accent);
   border-color: var(--color-project-accent);
 }
@@ -2576,7 +2576,7 @@ em.project-text__highlight {
 }
 
 /* ב-hover: קצת שקופה, כדי שירגישו שאפשר ללחוץ */
-.mini-gallery__thumb:hover {
+.mini-gallery__thumb:is(:hover, .is-key-hover) {
   opacity: 0.6;
 }
 
@@ -3131,7 +3131,7 @@ em.project-text__highlight {
 
   /* בטלפון אין רצועה משמאל לקו, אז FULL VIEW בשורה אחת למעלה */
   .full-view,
-  .full-view:hover {
+  .full-view:is(:hover, .is-key-hover) {
     top: 21px;
     bottom: auto;
     left: 16px;
@@ -3206,8 +3206,13 @@ em.project-text__highlight {
   width: var(--cursor-size);
   height: var(--cursor-size);
   border-radius: 50%;
-  background-color: var(--color-text);
-  mix-blend-mode: exclusion; /* על ירוק הוא נהיה שחור, כמו בפיגמה */
+  /*
+    מה שמתחת לעיגול מוצג בשחור-לבן הפוך: על רקע שחור העיגול לבן, על לבן הוא שחור,
+    ועל תמונה רואים בתוכו את התמונה בשחור-לבן (הפוך), בלי צבעים אחרים.
+  */
+  background-color: transparent;
+  -webkit-backdrop-filter: grayscale(1) invert(1);
+  backdrop-filter: grayscale(1) invert(1);
   pointer-events: none;      /* העיגול לא מפריע ללחוץ על מה שמתחתיו */
   opacity: 0;
   transition:
@@ -3215,13 +3220,29 @@ em.project-text__highlight {
     opacity var(--duration-cursor) ease;
 }
 
+/* ניווט במקלדת: העיגול עובר בתנועה רכה מכפתור לכפתור */
+.is-keyboard .cursor {
+  transition:
+    transform 0.35s var(--ease-next),
+    background-color var(--duration-cursor) ease,
+    opacity var(--duration-cursor) ease;
+}
+
+/* העיגול מראה איפה נמצאים, אז בלי המסגרת הרגילה של הדפדפן */
+.has-custom-cursor :focus-visible {
+  outline: none;
+}
+
 .cursor.is-shown {
   opacity: 1;
 }
 
-/* על משהו לחיץ: העיגול נצבע בירוק */
+/* על משהו לחיץ: העיגול נצבע בצבע של הפרויקט (במצב exclusion: על ירוק הוא נהיה שחור, כמו בפיגמה) */
 .cursor.is-on-clickable {
   background-color: var(--cursor-green);
+  mix-blend-mode: exclusion;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 
@@ -3285,7 +3306,7 @@ em.project-text__highlight {
   transition: opacity var(--duration-next) var(--ease-next);
 }
 
-.event-page:has(.project-next:hover) .event-columns {
+.event-page:has(.project-next:is(:hover, .is-key-hover)) .event-columns {
   opacity: 0.4;
 }
 
@@ -3483,7 +3504,7 @@ em.project-text__highlight {
   transform: translateX(var(--overview-tabs-shift, 0px));
 }
 
-.is-overview .project-top:has(.project-next:hover) .event-tabs {
+.is-overview .project-top:has(.project-next:is(:hover, .is-key-hover)) .event-tabs {
   transform: translateX(calc(var(--overview-tabs-shift, 0px) - 40 * var(--bar-u)));
 }
 
@@ -3555,11 +3576,11 @@ em.project-text__highlight {
 }
 
 /* ...והקו עם כל התוכן זזים טיפה ימינה ב-hover על FULL VIEW, כרמז לכך שהתצוגה הרגילה תיפתח */
-.is-overview:has(.full-view:hover) .event-line {
+.is-overview:has(.full-view:is(:hover, .is-key-hover)) .event-line {
   left: calc(80 * var(--u) + var(--full-view-hint));
 }
 
-.is-overview:has(.full-view:hover) .event-panels {
+.is-overview:has(.full-view:is(:hover, .is-key-hover)) .event-panels {
   transform: translateX(var(--full-view-hint));
 }
 
@@ -3950,7 +3971,7 @@ em.project-text__highlight {
   transition: opacity var(--duration-next) var(--ease-next);
 }
 
-.gallery-page:has(.project-next:hover) .gallery-list {
+.gallery-page:has(.project-next:is(:hover, .is-key-hover)) .gallery-list {
   opacity: 0.4;
 }
 
